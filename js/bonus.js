@@ -29,6 +29,7 @@
   };
   const DEFAULTS = {
     bSalary: 8000, bUnit: 'memory', bRaise: 3, bOpiStock: 0,
+    bRaise2027: 3, bRaise2028: 3, bRaise2029: 3,
     bPerf2026: 383, bPerf2027: 623, bPerf2028: 576,
     bOpi2026: 50, bOpi2027: 50, bOpi2028: 50,
   };
@@ -72,7 +73,12 @@
   // ---------------- 계산 ----------------
   function compute(inp) {
     const unit = UNITS[inp.unit];
-    const salaryOf = (y) => inp.salary * Math.pow(1 + inp.raise / 100, y - BASE_YEAR);
+    // 연도별 상승률을 차례로 곱함 (2026년 = 입력 연봉)
+    const salaryOf = (y) => {
+      let s = inp.salary;
+      for (let k = BASE_YEAR + 1; k <= y; k++) s *= 1 + (inp.raises[k] || 0) / 100;
+      return s;
+    };
 
     function special(perfYear) {
       const perf = inp.perf[perfYear];
@@ -127,6 +133,11 @@
     return `${sign}${eok}억${rest ? ' ' + rest.toLocaleString('ko-KR') + '만' : ''}`;
   }
   const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+  function raiseText(raises) {
+    const vals = YEARS.map((y) => raises[y]);
+    if (vals.every((v) => v === vals[0])) return `연 ${vals[0]}% 상승 가정`;
+    return '상승률 ' + YEARS.map((y) => `${String(y).slice(2)}년 ${raises[y]}%`).join(' · ');
+  }
   const $ = (id) => document.getElementById(id);
 
   function render(res, inp) {
@@ -140,7 +151,7 @@
       <div class="stat"><div class="k">3년 세후 추정</div><div class="v">${man(totNet)}</div>
         <div class="k">평균 부담률 ${pct(1 - totNet / totGross)}</div></div>
       <div class="stat"><div class="k">사업부 · 기준 연봉</div><div class="v">${UNITS[inp.unit].label}</div>
-        <div class="k">${BASE_YEAR}년 ${man(inp.salary)}, 연 ${inp.raise}% 상승 가정</div></div>`;
+        <div class="k">${BASE_YEAR}년 ${man(inp.salary)}, ${raiseText(inp.raises)}</div></div>`;
 
     const body = rows.map((r) => `
       <tr>
@@ -167,7 +178,7 @@
   }
 
   // ---------------- 입력 ----------------
-  const ids = ['bSalary', 'bUnit', 'bRaise', 'bOpiStock', 'bPerf2026', 'bPerf2027', 'bPerf2028',
+  const ids = ['bSalary', 'bUnit', 'bRaise', 'bOpiStock', ...YEARS.map((y) => `bRaise${y}`),'bPerf2026', 'bPerf2027', 'bPerf2028',
     'bOpi2026', 'bOpi2027', 'bOpi2028', 'bTurn', ...YEARS.flatMap((y) => [`bTai${y}h1`, `bTai${y}h2`])];
   const STORE_KEY = 'bonusCalc.v1';
 
@@ -175,12 +186,16 @@
     const v = parseFloat($(id).value);
     return Number.isFinite(v) && v >= 0 ? v : fallback;
   }
+  function numSigned(id, fallback) { // 상승률은 음수(삭감)도 허용
+    const v = parseFloat($(id).value);
+    return Number.isFinite(v) && v > -100 ? v : fallback;
+  }
   function readInputs() {
     const unit = $('bUnit').value;
     const inp = {
       salary: num('bSalary', DEFAULTS.bSalary) * MAN,
       unit,
-      raise: num('bRaise', 0),
+      raises: Object.fromEntries(YEARS.map((y) => [y, numSigned(`bRaise${y}`, 0)])),
       opiStock: Math.min(num('bOpiStock', 0), 50),
       perf: { 2026: num('bPerf2026', 0), 2027: num('bPerf2027', 0), 2028: num('bPerf2028', 0) },
       opi: { 2026: num('bOpi2026', 0), 2027: num('bOpi2027', 0), 2028: num('bOpi2028', 0) },
@@ -208,6 +223,8 @@
       const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (!s || !UNITS[s.bUnit]) return false;
       ids.forEach((id) => { if (s[id] != null) $(id).value = s[id]; });
+      // 연도별 칸이 없던 이전 저장값은 공통 상승률로 채움
+      YEARS.forEach((y) => { if (s[`bRaise${y}`] == null) $(`bRaise${y}`).value = $('bRaise').value; });
       $('bTurnWrap').hidden = UNITS[s.bUnit].special !== 'nonmem';
       return true;
     } catch (e) { return false; }
@@ -221,6 +238,10 @@
   if (!$('bSalary')) return;
   if (!restore()) resetAll();
   $('bUnit').addEventListener('change', (e) => applyUnitDefaults(e.target.value));
+  // 공통 상승률을 고치면 연도별 칸을 같은 값으로 채움
+  $('bRaise').addEventListener('input', (e) => {
+    YEARS.forEach((y) => { $(`bRaise${y}`).value = e.target.value; });
+  });
   $('bReset').addEventListener('click', () => { resetAll(); update(); });
   $('tab-bonus').addEventListener('input', update);
   $('tab-bonus').addEventListener('change', update);

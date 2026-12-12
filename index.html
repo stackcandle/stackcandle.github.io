@@ -104,7 +104,8 @@
           </select>
         </label>
         <label>연봉 상승률 (%/년)
-          <input type="number" id="bRaise" value="3" min="0" max="30" step="0.5">
+          <input type="number" id="bRaise" value="3" min="-30" max="50" step="0.5">
+          <small>연도별로 다르게 하려면 고급 설정에서</small>
         </label>
         <label>OPI 주식 선택 비율 (%)
           <input type="number" id="bOpiStock" value="0" min="0" max="50" step="5">
@@ -115,6 +116,15 @@
       <details class="adv" id="bAdv">
         <summary>고급 설정 (실적 전망 · 지급률)</summary>
         <div class="adv-grid">
+          <div>
+            <h3>연도별 연봉 상승률 (%)</h3>
+            <p class="desc">2026년 연봉에서 해마다 오르는 비율. 위의 '연봉 상승률'을 바꾸면 세 칸이 같은 값으로 채워집니다.</p>
+            <div class="mini-grid">
+              <label>2027년 <input type="number" id="bRaise2027" value="3" min="-30" max="50" step="0.5"></label>
+              <label>2028년 <input type="number" id="bRaise2028" value="3" min="-30" max="50" step="0.5"></label>
+              <label>2029년 <input type="number" id="bRaise2029" value="3" min="-30" max="50" step="0.5"></label>
+            </div>
+          </div>
           <div>
             <h3>DS 사업성과 전망 (조원)</h3>
             <p class="desc">특별경영성과급 재원(사업성과 × 10.5%)의 기준. 기본값은 증권사 컨센서스 기반 추정치입니다.</p>
