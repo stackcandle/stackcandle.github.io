@@ -123,3 +123,52 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 20px
   .chart { height: 360px; }
   .analysis, .dca-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- 상단 탭 ---------- */
+[hidden] { display: none !important; }
+.top-left { display: flex; flex-direction: column; gap: 12px; }
+.tabs { display: inline-flex; gap: 4px; background: var(--panel2); border-radius: 10px; padding: 4px; align-self: flex-start; }
+.tabs button {
+  background: transparent; color: var(--muted); border: 0; padding: 7px 14px; border-radius: 7px;
+  cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+}
+.tabs button.on { background: var(--accent); color: #fff; }
+.tabs button:hover:not(.on) { color: var(--text); }
+
+/* ---------- 성과급 계산기 ---------- */
+.bonus-form h2 { margin-bottom: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.form-grid label, .mini-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
+.form-grid small { font-size: 11px; color: var(--muted); }
+.bonus-form input, .bonus-form select {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 7px;
+  padding: 8px 10px; font: inherit; font-size: 15px; color-scheme: dark; width: 100%;
+}
+.bonus-form input:focus, .bonus-form select:focus { outline: none; border-color: var(--accent); }
+.adv { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.adv summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 12px; }
+.adv h3 { font-size: 14px; margin: 0 0 4px; }
+.adv .desc { margin: 0 0 8px; font-size: 12px; }
+.mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mini-grid input { font-size: 14px; padding: 6px 8px; }
+.tai-grid { grid-template-columns: 48px 1fr 1fr; align-items: center; }
+.tai-grid .th { color: var(--muted); font-size: 12px; }
+.btn-reset {
+  margin-top: 14px; background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 7px; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px;
+}
+.btn-reset:hover { border-color: var(--accent); }
+.bonus-summary { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+.bonus-summary .stat { flex: 1; min-width: 200px; }
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.bonus-table { min-width: 640px; font-size: 14px; }
+.bonus-table th, .bonus-table td { padding: 10px 14px; text-align: right; vertical-align: top; }
+.bonus-table th:first-child { text-align: left; }
+.bonus-table thead th { color: var(--muted); font-weight: 500; font-size: 13px; }
+.bonus-table small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
+.bonus-table tbody th { font-weight: 600; }
+.bonus-table .strong { font-weight: 700; color: var(--good); }
+.bonus-table tfoot th, .bonus-table tfoot td { border-top: 2px solid var(--line); border-bottom: 0; font-weight: 700; }
+.basis ul { margin: 0 0 10px; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.basis a { color: var(--accent); }

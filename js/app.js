@@ -204,6 +204,11 @@
     });
 
     selectSymbol(state.sym);
+
+    // 숨겨진 탭에서 만들어진 차트는 크기가 0이라 기간 설정이 무시됨 → 보일 때 다시 적용
+    window.addEventListener('tabshown', (e) => {
+      if (e.detail === 'etf') requestAnimationFrame(() => applyRange());
+    });
   }
 
   function setOn(groupId, btn) {

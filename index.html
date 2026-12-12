@@ -8,14 +8,25 @@
 </head>
 <body>
   <header class="top">
-    <div>
-      <h1>주식 모니터링</h1>
-      <p class="sub">QQQ · SCHD · SGOV 데일리 리포트</p>
+    <div class="top-left">
+      <nav class="tabs" id="mainTabs" role="tablist">
+        <button role="tab" data-tab="etf" class="on">ETF 모니터링</button>
+        <button role="tab" data-tab="bonus">삼성전자 성과급 계산기</button>
+      </nav>
+      <div data-tab-panel="etf">
+        <h1>주식 모니터링</h1>
+        <p class="sub">QQQ · SCHD · SGOV 데일리 리포트</p>
+      </div>
+      <div data-tab-panel="bonus" hidden>
+        <h1>삼성전자 DS 성과급 계산기</h1>
+        <p class="sub">TAI · OPI1 · OPI2(특별경영성과급) 향후 3년 예상</p>
+      </div>
     </div>
-    <div class="meta" id="meta"></div>
+    <div class="meta" id="meta" data-tab-panel="etf"></div>
   </header>
 
-  <main>
+  <!-- ===================== ETF 모니터링 ===================== -->
+  <main id="tab-etf" data-tab-panel="etf">
     <div id="error" class="error" hidden></div>
 
     <!-- 1. 요약 카드 -->
@@ -74,10 +85,113 @@
     </section>
   </main>
 
-  <footer>
+  <!-- ===================== 삼성전자 성과급 계산기 ===================== -->
+  <main id="tab-bonus" data-tab-panel="bonus" hidden>
+    <section class="panel bonus-form">
+      <h2>내 정보 입력</h2>
+      <div class="form-grid">
+        <label>계약연봉 (만원)
+          <input type="number" id="bSalary" value="8000" min="1000" max="50000" step="100" inputmode="numeric">
+          <small>성과급을 뺀 계약연봉을 넣으세요</small>
+        </label>
+        <label>사업부
+          <select id="bUnit">
+            <option value="memory">메모리</option>
+            <option value="common">DS 공통 (지원·연구소 등)</option>
+            <option value="css">CSS</option>
+            <option value="foundry">파운드리</option>
+            <option value="slsi">시스템LSI</option>
+          </select>
+        </label>
+        <label>연봉 상승률 (%/년)
+          <input type="number" id="bRaise" value="3" min="0" max="30" step="0.5">
+        </label>
+        <label>OPI 주식 선택 비율 (%)
+          <input type="number" id="bOpiStock" value="0" min="0" max="50" step="5">
+          <small>0~50%, 선택액의 15%를 주식으로 추가 지급</small>
+        </label>
+      </div>
+
+      <details class="adv" id="bAdv">
+        <summary>고급 설정 (실적 전망 · 지급률)</summary>
+        <div class="adv-grid">
+          <div>
+            <h3>DS 사업성과 전망 (조원)</h3>
+            <p class="desc">특별경영성과급 재원(사업성과 × 10.5%)의 기준. 기본값은 증권사 컨센서스 기반 추정치입니다.</p>
+            <div class="mini-grid">
+              <label>2026 실적 <input type="number" id="bPerf2026" value="383" min="0" step="1"></label>
+              <label>2027 실적 <input type="number" id="bPerf2027" value="623" min="0" step="1"></label>
+              <label>2028 실적 <input type="number" id="bPerf2028" value="576" min="0" step="1"></label>
+            </div>
+          </div>
+          <div>
+            <h3>OPI1 지급률 (%, 상한 50)</h3>
+            <p class="desc">참고: 2024 실적 14%, 2025 실적 47%(반도체). 향후는 상한 50% 가정.</p>
+            <div class="mini-grid">
+              <label>2026 실적 <input type="number" id="bOpi2026" value="50" min="0" max="50" step="1"></label>
+              <label>2027 실적 <input type="number" id="bOpi2027" value="50" min="0" max="50" step="1"></label>
+              <label>2028 실적 <input type="number" id="bOpi2028" value="50" min="0" max="50" step="1"></label>
+            </div>
+          </div>
+          <div>
+            <h3>TAI 지급률 (%, 상·하반기)</h3>
+            <p class="desc">월 기본급(연봉÷20) 대비. 사업부를 바꾸면 기본값으로 다시 채워집니다.</p>
+            <div class="mini-grid tai-grid">
+              <span></span><span class="th">상반기</span><span class="th">하반기</span>
+              <span class="th">2027</span><input type="number" id="bTai2027h1" min="0" max="200" step="12.5"><input type="number" id="bTai2027h2" min="0" max="200" step="12.5">
+              <span class="th">2028</span><input type="number" id="bTai2028h1" min="0" max="200" step="12.5"><input type="number" id="bTai2028h2" min="0" max="200" step="12.5">
+              <span class="th">2029</span><input type="number" id="bTai2029h1" min="0" max="200" step="12.5"><input type="number" id="bTai2029h2" min="0" max="200" step="12.5">
+            </div>
+          </div>
+          <div id="bTurnWrap">
+            <h3>비메모리 흑자 전환 (실적연도)</h3>
+            <p class="desc">적자인 해의 특별경영성과급은 60%만 반영 (2026 실적분은 유예).</p>
+            <select id="bTurn">
+              <option value="2027">2027년 흑자</option>
+              <option value="2028">2028년 흑자</option>
+              <option value="2029">2029년 흑자</option>
+              <option value="9999">기간 내 적자 지속</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn-reset" id="bReset">기본값으로 되돌리기</button>
+      </details>
+    </section>
+
+    <section>
+      <h2>예상 성과급 (확정연도 기준, 세전)</h2>
+      <div class="bonus-summary" id="bSummary"></div>
+      <div class="table-wrap"><table class="bonus-table" id="bTable"></table></div>
+      <p class="desc" id="bTableNote"></p>
+    </section>
+
+    <section>
+      <h2>연도별 현금 수령 · 주식 매도 가능액</h2>
+      <p class="desc">특별경영성과급은 세후 전액 자사주로 받아 1/3씩 3년에 걸쳐 매도할 수 있고, OPI 주식은 1년 뒤 매도할 수 있습니다. 위 표의 확정액과 이 표의 금액을 더하면 같은 돈을 두 번 세게 됩니다.</p>
+      <div class="table-wrap"><table class="bonus-table" id="bFlow"></table></div>
+    </section>
+
+    <section class="panel basis">
+      <h2>계산 근거</h2>
+      <ul>
+        <li><b>TAI</b> = 월 기본급(연봉 ÷ 20) × (상반기 + 하반기 지급률). 그해 7월·12월 현금 지급.</li>
+        <li><b>OPI1</b> = 계약연봉 × 지급률(상한 50%). 전년 실적분을 1월 말 지급. 주식 선택 시 선택액의 15%를 주식으로 추가(1년 매도 제한).</li>
+        <li><b>OPI2 (특별경영성과급)</b> = 재원 DS 사업성과 × 10.5% (공통 40% · 사업부 60%). 개인 배분식은 공개되지 않아, 보도 기준 1인 금액(실적 300조·연봉 8,000만 기준: 메모리 5억 7,690만, 비메모리 1억 6,000만)을 실적과 연봉에 비례해 추정합니다. DS 공통·CSS는 메모리의 70%, 비메모리 적자 해는 60%. 첫 3년은 실적 200조 미만이면 0원. 실적 다음 해에 확정되어 세후 전액 자사주로 지급.</li>
+        <li><b>세후 추정</b>: 연봉에 성과급을 더해 누진세율로 다시 계산한 소득세 차액(지방세 10% 포함) + 건강보험·장기요양 4.07% + 고용보험 0.9% + 국민연금(상한까지 남은 몫). 실제 원천징수·연말정산과 다를 수 있습니다.</li>
+      </ul>
+      <p class="desc">출처: <a href="https://bonuschip.app/calculation-guide" target="_blank" rel="noopener noreferrer">BonusCHIP 성과급 가이드</a>(보도·노조 안내 기반 모형). 노사가 확정한 개인 지급액이 아닌 참고용 추정치입니다.</p>
+    </section>
+  </main>
+
+  <footer data-tab-panel="etf">
     데이터: Yahoo Finance (전일 종가 기준, 분할 반영 가격). 본 페이지는 개인 참고용 기술적 지표 요약이며 투자 자문이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.
   </footer>
+  <footer data-tab-panel="bonus" hidden>
+    성과급 금액은 공개 보도와 제3자 가이드의 가정을 바탕으로 한 추정치이며, 회사의 공식 지급액이나 세무 자문이 아닙니다.
+  </footer>
 
+  <script src="js/tabs.js"></script>
+  <script src="js/bonus.js"></script>
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <!-- 캐시된 옛 데이터를 피하려고 매번 새 주소로 불러옴 -->
   <script>document.write('<script src="data/data.js?t=' + Date.now() + '"><\/script>');</script>
