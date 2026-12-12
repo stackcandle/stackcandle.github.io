@@ -79,7 +79,8 @@
   </footer>
 
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
-  <script src="data/data.js"></script>
+  <!-- 캐시된 옛 데이터를 피하려고 매번 새 주소로 불러옴 -->
+  <script>document.write('<script src="data/data.js?t=' + Date.now() + '"><\/script>');</script>
   <script src="js/analysis.js"></script>
   <script src="js/app.js"></script>
 </body>
