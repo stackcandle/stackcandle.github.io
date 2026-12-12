@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>주식 모니터링 · QQQ / SCHD / SGOV</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261212-2">
 </head>
 <body>
   <header class="top">
@@ -119,6 +119,7 @@
           <div>
             <h3>연도별 연봉 상승률 (%)</h3>
             <p class="desc">2026년 연봉에서 해마다 오르는 비율. 위의 '연봉 상승률'을 바꾸면 세 칸이 같은 값으로 채워집니다.</p>
+            <p class="desc">OPI1·OPI2는 전년(실적연도) 연봉 기준이라, <b>2027년 상승률은 2027년 TAI와 2028년 OPI1·OPI2</b>에, <b>2029년 상승률은 2029년 TAI에만</b> 반영됩니다.</p>
             <div class="mini-grid">
               <label>2027년 <input type="number" id="bRaise2027" value="3" min="-30" max="50" step="0.5"></label>
               <label>2028년 <input type="number" id="bRaise2028" value="3" min="-30" max="50" step="0.5"></label>
@@ -200,12 +201,12 @@
     성과급 금액은 공개 보도와 제3자 가이드의 가정을 바탕으로 한 추정치이며, 회사의 공식 지급액이나 세무 자문이 아닙니다.
   </footer>
 
-  <script src="js/tabs.js"></script>
-  <script src="js/bonus.js"></script>
+  <script src="js/tabs.js?v=20261212-2"></script>
+  <script src="js/bonus.js?v=20261212-2"></script>
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <!-- 캐시된 옛 데이터를 피하려고 매번 새 주소로 불러옴 -->
   <script>document.write('<script src="data/data.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="js/analysis.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/analysis.js?v=20261212-2"></script>
+  <script src="js/app.js?v=20261212-2"></script>
 </body>
 </html>

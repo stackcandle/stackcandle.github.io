@@ -96,7 +96,8 @@
       const [h1, h2] = inp.tai[y];
       const tai = (salary / 20) * (h1 + h2) / 100;
       const opiRate = Math.min(inp.opi[y - 1], OPI_CAP);
-      const opiBase = salaryOf(y - 1) * opiRate / 100;
+      const prevSalary = salaryOf(y - 1);           // OPI1·OPI2 기준 (실적연도 연봉)
+      const opiBase = prevSalary * opiRate / 100;
       const opiStock = opiBase * inp.opiStock / 100;
       const opiExtra = opiStock * OPI_STOCK_BONUS;
       const opi = opiBase + opiExtra;
@@ -104,7 +105,7 @@
       const gross = tai + opi + sp.amount;
       const burden = bonusBurden(salary, gross, y);
       return {
-        year: y, salary, tai, taiRates: [h1, h2], opi, opiBase, opiRate, opiStock, opiExtra, opiCash: opiBase - opiStock,
+        year: y, salary, prevSalary, tai, taiRates: [h1, h2], opi, opiBase, opiRate, opiStock, opiExtra, opiCash: opiBase - opiStock,
         special: sp.amount, specialNote: sp.note, perf: inp.perf[y - 1],
         gross, burden, net: gross - burden.total,
       };
@@ -156,9 +157,9 @@
     const body = rows.map((r) => `
       <tr>
         <th scope="row">${r.year}년<small>연봉 ${man(r.salary)}</small></th>
-        <td>${man(r.tai)}<small>상 ${r.taiRates[0]}% · 하 ${r.taiRates[1]}%</small></td>
-        <td>${man(r.opi)}<small>${r.year - 1} 실적 ${r.opiRate}%${r.opiExtra ? ` · 주식추가 ${man(r.opiExtra)}` : ''}</small></td>
-        <td>${man(r.special)}<small>${r.year - 1} 실적 ${r.perf}조${r.specialNote ? ' · ' + r.specialNote : ''}</small></td>
+        <td>${man(r.tai)}<small>상 ${r.taiRates[0]}% · 하 ${r.taiRates[1]}%</small><small>${r.year} 연봉 ${man(r.salary)} 기준</small></td>
+        <td>${man(r.opi)}<small>${r.year - 1} 실적 ${r.opiRate}%${r.opiExtra ? ` · 주식추가 ${man(r.opiExtra)}` : ''}</small><small>${r.year - 1} 연봉 ${man(r.prevSalary)} 기준</small></td>
+        <td>${man(r.special)}<small>${r.year - 1} 실적 ${r.perf}조${r.specialNote ? ' · ' + r.specialNote : ''}</small><small>${r.year - 1} 연봉 ${man(r.prevSalary)} 기준</small></td>
         <td class="strong">${man(r.gross)}</td>
         <td>${man(r.net)}<small>부담 ${pct(r.burden.total / (r.gross || 1))}</small></td>
       </tr>`).join('');
